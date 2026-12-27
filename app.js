@@ -1,9 +1,9 @@
 const projects=[
-['Mindscribe','2026 · React Native / Node.js','#9350ff','I designed a journaling app with my team so people can capture thoughts quickly, sync entries across devices and get reminders based on context.'],
-['Clario','2025 · React / FastAPI / SQLite','#1676ff','Our four-person team built a study planner. I used cosine similarity to recommend books for difficult topics and helped build the React interface.'],
-['AutoBot','2025 · Conversational AI','#f89334','I designed the conversation flow, prompts and response layouts for a showroom chatbot that compares vehicles, prices and availability.'],
-['Lumora','2025 · Telehealth / UI design','#20bba0','I led interface design for a mental health platform that helps people connect with doctors from home, with privacy in mind.'],
-['Crop production','2025 – 26 · Machine learning','#ee647e','During my internship I built a model to estimate yearly crop production using rainfall and other agricultural variables.']]
+['Mindscribe','2026 · React Native / Node.js','#f42835','I designed a journaling app with my team so people can capture thoughts quickly, sync entries across devices and get reminders based on context.'],
+['Clario','2025 · React / FastAPI / SQLite','#e9a638','Our four-person team built a study planner. I used cosine similarity to recommend books for difficult topics and helped build the React interface.'],
+['AutoBot','2025 · Conversational AI','#f33c23','I designed the conversation flow, prompts and response layouts for a showroom chatbot that compares vehicles, prices and availability.'],
+['Lumora','2025 · Telehealth / UI design','#ffd26e','I led interface design for a mental health platform that helps people connect with doctors from home, with privacy in mind.'],
+['Crop production','2025 – 26 · Machine learning','#c81629','During my internship I built a model to estimate yearly crop production using rainfall and other agricultural variables.']]
 projects.forEach(([name,tag,color,description],i)=>{
  const el=document.createElement('article')
  if(i<2)el.className='wide'
