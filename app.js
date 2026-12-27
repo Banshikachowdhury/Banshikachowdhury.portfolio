@@ -7,14 +7,14 @@ const projects=[
 projects.forEach(([name,tag,color,description],i)=>{
  const el=document.createElement('article')
  if(i<2)el.className='wide'
- let lines=''
- for(let j=0;j<30;j++){
- const t=j/29
- if(i===1||i===4)lines+='<rect x="'+(12+j*9.5)+'" y="'+(125-(30+27*Math.sin(j*.36+i)+t*53))+'" width="5" height="'+(30+27*Math.sin(j*.36+i)+t*53)+'" rx="2" />'
- else if(i===2)lines+='<ellipse cx="150" cy="79" rx="'+(25+j*2)+'" ry="36" transform="rotate('+j*3+' 150 79)"/>'
- else lines+='<path d="M-25 '+(80+j)+' C60 '+(-90+t*260)+' 170 '+(300-t*330)+' 325 '+(40+j*2)+'"/>'
- }
- el.innerHTML='<div class="art" style="--c:'+color+'"><svg aria-hidden="true" viewBox="0 0 300 155" fill="'+([1,4].includes(i)?color:'none')+'" stroke="#fff" stroke-opacity=".53" stroke-width=".8">'+lines+'</svg></div><small>'+tag+'</small><h3>'+name+'</h3><p>'+description+'</p>'
+ const art=[
+ '<g transform="rotate(-12 150 80)"><rect x="98" y="18" width="104" height="119" rx="10" fill="url(#g0)"/><path d="M115 20V135M130 49H180M130 61H168M130 73H156"/><path d="M145 111L153 90 215 28Q229 20 229 41L167 103Z" fill="#22113b"/><path d="M153 90L167 103M203 41L216 54"/></g>',
+ '<path d="M46 47Q95 29 150 59Q206 29 254 47V128Q195 114 150 140Q102 114 46 128Z" fill="url(#g1)"/><path d="M150 59V140M65 67Q95 58 131 77M65 85Q95 76 131 95M65 103Q95 94 131 113"/><rect x="172" y="17" width="71" height="74" rx="9" fill="#14274f"/><path d="M172 39H243M188 10V25M227 10V25M189 61L201 72 225 50"/>',
+ '<path d="M28 112L38 86 79 76 117 50H180L214 75 259 82 277 103 270 114H28Z" fill="url(#g2)"/><path d="M90 75L120 55H176L202 75Z" fill="#241624"/><path d="M149 56V75M243 89L265 94"/><circle cx="78" cy="111" r="19" fill="#151222"/><circle cx="226" cy="111" r="19" fill="#151222"/><circle cx="78" cy="111" r="8"/><circle cx="226" cy="111" r="8"/><path d="M204 15H267V47H232L215 58V47H204Z" fill="#281626"/><path d="M218 31H253"/>',
+ '<path d="M150 137C-6 37 111 -11 150 44C189 -11 306 37 150 137Z" fill="url(#g3)"/><path stroke-width="4" d="M42 80H120L135 54 154 106 172 70 181 80H258"/>',
+ '<circle cx="207" cy="64" r="32" fill="url(#g4)"/><path d="M0 113Q78 63 175 110T320 110V160H0Z" fill="#32182f"/><path d="M0 151Q170 64 300 98M80 160Q168 93 300 112M178 160Q240 116 300 123"/><path d="M114 103V58Q67 69 61 22Q112 21 114 58Q120 13 168 15Q164 58 114 58" fill="url(#g4)"/>'
+ ]
+ el.innerHTML='<div class="art" style="--c:'+color+'"><svg aria-hidden="true" viewBox="0 0 300 155" fill="none" stroke="#fff" stroke-opacity=".86" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><defs><linearGradient id="g'+i+'" x2=".4" y2="1"><stop stop-color="#fff"/><stop offset=".4" stop-color="'+color+'"/><stop offset="1" stop-color="#17132d"/></linearGradient></defs>'+art[i]+'</svg></div><small>'+tag+'</small><h3>'+name+'</h3><p>'+description+'</p>'
  document.querySelector('#cards').append(el)
 })
 const user='Banshikachowdhury', descriptions={vital_score:'A heart disease risk classification project with patient and clinician views.',upskillcampus:'Agricultural data preparation and a random forest model for crop production.'}
