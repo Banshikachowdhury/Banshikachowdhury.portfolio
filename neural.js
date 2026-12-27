@@ -50,8 +50,8 @@ function render(){
   p.v=H*(.5+(p.y-.5)*depth*1.35)+23*cos(p.phase+time*.18)-p.z*progress*45
  }
  c.beginPath();for(const [p,q] of links)stroke(p,q)
- c.lineWidth=.65;c.strokeStyle='#ca263836';c.stroke()
- c.fillStyle='#ffb04495'
+ c.lineWidth=.65;c.strokeStyle='#6269ef36';c.stroke()
+ c.fillStyle='#6abaff95'
  for(const p of field)c.fillRect(p.u,p.v,1+p.z*1.8,1+p.z*1.8)
  for(let i=0;i<links.length;i+=9){
   const [p,q]=links[i],t=(time*.28+p.phase)%1
@@ -60,11 +60,11 @@ function render(){
  c.save();c.translate(cx,cy)
  c.globalAlpha=fade
  const g=c.createRadialGradient(0,0,0,0,0,s*1.3)
- g.addColorStop(0,'#210507');g.addColorStop(.60,'#290206');g.addColorStop(1,'#29020600')
+ g.addColorStop(0,'#0c133b');g.addColorStop(.60,'#191441');g.addColorStop(1,'#19144100')
  c.fillStyle=g;c.fillRect(-s*1.3,-s*1.3,2.6*s,2.6*s)
  for(let j=0;j<2;j++){
   c.beginPath();c.setLineDash(j?[1,7]:[40,18,1,5]);c.arc(0,0,s*(1.04+j*.04),time*.08,time*.08+2*PI)
-  c.strokeStyle='#ffab3566';c.stroke()
+  c.strokeStyle='#8b9cff66';c.stroke()
  }
  c.setLineDash([])
  const yaw=angle-.48+.19*sin(time*.48)+turn*.32+progress*1.7,tilt=pitch+.06*cos(time*.56)
@@ -75,12 +75,12 @@ function render(){
  }
  c.beginPath()
  for(const [i,j] of edges)if(nodes[i].d>.04)stroke(nodes[i],nodes[j])
- c.strokeStyle='#ff583059';c.lineWidth=.65;c.stroke()
+ c.strokeStyle='#8599ff59';c.lineWidth=.65;c.stroke()
  for(const p of nodes){
   if(p.d<-.06)continue
   const pulse=Math.max(0,cos(p.y*7-time*2+p.x*2))**18
   c.globalAlpha=fade*Math.min(1,(.13+p.light*.73+pulse*.44+p.eye*1.8)*(.55+p.d*.7))
-  c.fillStyle=p.eye>.29||p.light>.955?'#fff3bc':p.x<-.18?'#ffbd4c':'#ff2736'
+  c.fillStyle=p.eye>.29||p.light>.955?'#efffff':p.x<-.18?'#42e6ff':'#b176ff'
   const size=(.65+p.light*.8+p.eye*2+pulse*.36)*Math.min(1.3,s/175)
   c.fillRect(p.u,p.v,size,size)
  }
@@ -150,7 +150,7 @@ function robot(x,y,color,t,hit,scale){
  const c=ink
  c.save();c.translate(x,y);c.scale(scale,scale)
  c.strokeStyle=color;c.lineWidth=1.6;c.lineCap='round'
- c.fillStyle='#0d0606'
+ c.fillStyle='#080c22'
  c.beginPath();c.moveTo(0,-10);c.lineTo(0,-15);c.stroke()
  c.fillStyle=color;c.beginPath();c.arc(0,-16,2,0,2*PI);c.fill()
  for(const side of [-1,1]){
@@ -158,7 +158,7 @@ function robot(x,y,color,t,hit,scale){
   c.beginPath();c.moveTo(side*4,8);c.lineTo(side*4+step*4,13-Math.max(0,step)*4);c.stroke()
   c.fillRect(side*14-1.5,-4,3,7)
  }
- c.fillStyle=hit?'#51200b':'#100609'
+ c.fillStyle=hit?'#4235ad':'#090a25'
  c.beginPath();c.roundRect(-12,-10,24,19,6);c.fill();c.stroke()
  c.fillStyle=color
  for(const side of [-1,1]){
@@ -177,7 +177,7 @@ function drawSwarm(){
   return zones.some(([l,t,r,b])=>x>l&&x<r&&y+scrollY>t&&y+scrollY<b)?.085:.94
  }
  for(let i=0;i<n;i++){
-  const rail=i<4,color=i%2?'#ff4652':'#ffd076'
+  const rail=i<4,color=i%2?'#c197ff':'#6aeaff'
   const t=time*(.22+(i%5)*.018)+i*.618,f=t%1
   const scale=mobile?.62:.85
   const lane=i%2?1:-1
@@ -198,7 +198,7 @@ function drawSwarm(){
   c.globalAlpha=opacity(px,py)
   c.translate(px,py);c.rotate(-.15+sin(t)*.18)
   const size=scale*(hit?.76:1)
-  c.scale(size,size);c.fillStyle=color;c.strokeStyle='#190304';c.lineWidth=1.4
+  c.scale(size,size);c.fillStyle=color;c.strokeStyle='#050723';c.lineWidth=1.4
   c.fill(cursor);c.stroke(cursor)
   c.restore()
  }
